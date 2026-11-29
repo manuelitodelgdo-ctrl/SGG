@@ -1,0 +1,174 @@
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:url("index/ciudad_dia.jpg");    
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    transition:.5s;
+}
+
+body.dark{
+    background:url("index/ciudad_noche.jpg");
+    background-size:cover;
+    background-position:center;
+}
+
+.container{
+    width:95%;
+    max-width:1000px;
+}
+
+.card{
+    background:rgba(15,15,15,.92);
+    backdrop-filter:blur(10px);
+    border:1px solid #d4af37;
+    border-radius:20px;
+    padding:30px;
+    color:white;
+    box-shadow:0 0 25px rgba(212,175,55,.4);
+}
+
+.logo{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.logo h1{
+    color:#d4af37;
+    font-size:38px;
+}
+
+.logo p{
+    color:#ccc;
+}
+
+input,select{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    border:none;
+    border-radius:10px;
+    background:#222;
+    color:white;
+    outline:none;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.btn-gold{
+    background:#d4af37;
+    color:black;
+}
+
+.btn-gold:hover{
+    transform:scale(1.02);
+}
+
+.btn-dark{
+    background:#222;
+    color:white;
+}
+
+.row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+
+.hidden{
+    display:none;
+}
+
+#msg{
+    text-align:center;
+    margin-top:15px;
+    font-weight:bold;
+}
+
+.dashboard{
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr;
+    gap:15px;
+    margin-top:20px;
+}
+
+.box{
+    background:#1c1c1c;
+    padding:20px;
+    border-radius:15px;
+    text-align:center;
+    border:1px solid #333;
+}
+
+.box h3{
+    color:#d4af37;
+}
+
+table{
+    width:100%;
+    margin-top:20px;
+    border-collapse:collapse;
+}
+
+th{
+    background:#d4af37;
+    color:black;
+    padding:10px;
+}
+
+td{
+    padding:10px;
+    background:#1f1f1f;
+    text-align:center;
+    border-bottom:1px solid #333;
+}
+
+.theme{
+    position:fixed;
+    top:20px;
+    right:20px;
+    width:55px;
+    height:55px;
+    border-radius:50%;
+    font-size:22px;
+    background:#d4af37;
+    color:black;
+}
+
+#feliz{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:url("index/feliz.jpg");
+    background-size:cover;
+    background-position:center;
+    justify-content:center;
+    align-items:center;
+    z-index:999;
+}
+
+#feliz h1{
+    background:rgba(0,0,0,.7);
+    padding:20px;
+    border-radius:15px;
+    color:white;
+}
