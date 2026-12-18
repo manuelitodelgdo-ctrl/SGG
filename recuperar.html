@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SGG Premium - Recuperar contraseña</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <button id="themeBtn" class="theme" type="button"
+        onclick="cambiarTema()" aria-label="Cambiar tema">
+        🌙
+    </button>
+
+    <main class="container">
+
+        <div class="card">
+
+            <div class="logo">
+                <h1>SGG Premium</h1>
+                <p>Sistema de Gestión de Gastos</p>
+            </div>
+
+            <h2 class="recovery-title">Recuperar contraseña</h2>
+
+            <p>
+                Ingresá el correo electrónico de tu cuenta.
+                Te enviaremos un enlace para recuperar el acceso.
+            </p>
+
+            <label for="recCorreo">Correo electrónico</label>
+            <input
+                type="email"
+                id="recCorreo"
+                placeholder="Correo electrónico"
+                autocomplete="email"
+                required
+            >
+
+            <div class="password-container hidden">
+                <input
+                    type="password"
+                    id="recPass"
+                    placeholder="Nueva contraseña"
+                    autocomplete="new-password"
+                    disabled
+                >
+
+                <button type="button" class="btn-dark"
+                    onclick="mostrarPassword('recPass', this)">
+                    Mostrar
+                </button>
+            </div>
+
+            <div class="password-container hidden">
+                <input
+                    type="password"
+                    id="recRepetirPass"
+                    placeholder="Repetir contraseña"
+                    autocomplete="new-password"
+                    disabled
+                >
+
+                <button type="button" class="btn-dark"
+                    onclick="mostrarPassword('recRepetirPass', this)">
+                    Mostrar
+                </button>
+            </div>
+
+            <button
+                type="button"
+                class="btn-gold"
+                onclick="recuperarPassword()">
+                Enviar enlace de recuperación
+            </button>
+
+            <p id="msg" role="status" aria-live="polite"></p>
+
+            <p class="recovery-link">
+                <a href="index.html">Volver al inicio de sesión</a>
+            </p>
+
+        </div>
+
+    </main>
+
+    <script>
+        function mostrarPassword(id, boton) {
+            const campo = document.getElementById(id);
+
+            if (campo.type === "password") {
+                campo.type = "text";
+                boton.textContent = "Ocultar";
+            } else {
+                campo.type = "password";
+                boton.textContent = "Mostrar";
+            }
+        }
+
+        function aplicarTema() {
+            const tema = localStorage.getItem("tema");
+            const boton = document.getElementById("themeBtn");
+
+            if (tema === "oscuro") {
+                document.body.classList.add("dark");
+                boton.textContent = "☀️";
+            } else {
+                document.body.classList.remove("dark");
+                boton.textContent = "🌙";
+            }
+        }
+
+        function cambiarTema() {
+            const oscuro = document.body.classList.toggle("dark");
+
+            localStorage.setItem("tema", oscuro ? "oscuro" : "claro");
+
+            document.getElementById("themeBtn").textContent =
+                oscuro ? "☀️" : "🌙";
+        }
+
+        aplicarTema();
+    </script>
+
+    <!-- Recuperación de contraseña mediante Supabase -->
+    <script type="module" src="js/recuperar.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SGG Premium - Registro</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .visually-hidden {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <button id="themeBtn" class="theme" type="button"
+        onclick="cambiarTema()" aria-label="Cambiar tema">
+        🌙
+    </button>
+
+    <main class="container">
+        <div class="card">
+
+            <div class="logo">
+                <h1>SGG Premium</h1>
+                <p>Sistema de Gestión de Gastos</p>
+            </div>
+
+            <h2>Crear una cuenta</h2>
+
+            <p>Completá tus datos para registrarte.</p>
+
+            <form id="registerForm">
+
+                <label class="visually-hidden" for="regNombre">Nombre</label>
+                <input type="text" id="regNombre"
+                    placeholder="Nombre" required>
+
+                <label class="visually-hidden" for="regApellido">Apellido</label>
+                <input type="text" id="regApellido"
+                    placeholder="Apellido" required>
+
+                <label class="visually-hidden" for="regFecha">Fecha de nacimiento</label>
+                <input type="date" id="regFecha" required>
+
+                <label class="visually-hidden" for="regUsuario">Usuario</label>
+                <input type="text" id="regUsuario"
+                    placeholder="Usuario" required>
+
+                <label class="visually-hidden" for="regCorreo">Correo electrónico</label>
+                <input type="email" id="regCorreo"
+                    placeholder="Correo electrónico" required>
+
+                <div class="password-container">
+                    <label class="visually-hidden" for="regPass">Contraseña</label>
+                    <input type="password" id="regPass"
+                        placeholder="Contraseña" autocomplete="new-password" required>
+
+                    <button type="button"
+                        onclick="mostrarPassword('regPass', this)"
+                        class="btn-dark">
+                        Mostrar
+                    </button>
+                </div>
+
+                <div id="requisitosPass">
+                    <p id="reqLargo">✖ Mínimo 8 caracteres</p>
+                    <p id="reqMayus">✖ Una mayúscula</p>
+                    <p id="reqMinus">✖ Una minúscula</p>
+                    <p id="reqNumero">✖ Un número</p>
+                    <p id="reqSimbolo">✖ Un símbolo</p>
+                </div>
+
+                <div class="password-container">
+                    <label class="visually-hidden" for="regRepetirPass">Repetir contraseña</label>
+                    <input type="password" id="regRepetirPass"
+                        placeholder="Repetir contraseña"
+                        autocomplete="new-password" required>
+
+                    <button type="button"
+                        onclick="mostrarPassword('regRepetirPass', this)"
+                        class="btn-dark">
+                        Mostrar
+                    </button>
+                </div>
+
+                <button type="submit" class="btn-gold">
+                    Crear Cuenta
+                </button>
+
+            </form>
+
+            <p id="msg" role="status" aria-live="polite"></p>
+
+            <p>
+                <a href="index.html">Volver al inicio de sesión</a>
+            </p>
+
+        </div>
+    </main>
+
+    <script>
+        function mostrarPassword(id, boton) {
+            const campo = document.getElementById(id);
+
+            if (campo.type === "password") {
+                campo.type = "text";
+                boton.textContent = "Ocultar";
+            } else {
+                campo.type = "password";
+                boton.textContent = "Mostrar";
+            }
+        }
+
+        function aplicarTema() {
+            const tema = localStorage.getItem("tema");
+            const boton = document.getElementById("themeBtn");
+
+            if (tema === "oscuro") {
+                document.body.classList.add("dark");
+                boton.textContent = "☀️";
+            } else {
+                document.body.classList.remove("dark");
+                boton.textContent = "🌙";
+            }
+        }
+
+        function cambiarTema() {
+            const oscuro = document.body.classList.toggle("dark");
+
+            localStorage.setItem("tema", oscuro ? "oscuro" : "claro");
+
+            document.getElementById("themeBtn").textContent =
+                oscuro ? "☀️" : "🌙";
+        }
+
+        aplicarTema();
+    </script>
+
+    <!-- Registro conectado con Supabase mediante módulos JavaScript -->
+    <script type="module" src="js/registro.js"></script>
+
+</body>
+</html>
