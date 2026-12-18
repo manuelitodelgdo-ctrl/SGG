@@ -9,135 +9,268 @@
     <title>SGG Premium</title>
 
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
 
-    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 
 <body>
 
-    <button id="themeBtn" class="theme">🌙</button>
+    <button id="themeBtn" class="theme" type="button">🌙</button>
 
     <div id="feliz">
-        <h1>🎉 Bienvenido a SGG Premium</h1>
+        <h1>Bienvenido a SGG Premium</h1>
     </div>
 
     <div class="container">
 
+        <!-- INICIO DE SESIÓN -->
+
         <div id="auth" class="card">
 
             <div class="logo">
-                <h1>💰 SGG Premium</h1>
+                <h1>SGG Premium</h1>
                 <p>Sistema de Gestión de Gastos</p>
             </div>
 
-            <div class="row">
+            <div id="acceso">
 
-                <div>
-                    <h2>Iniciar Sesión</h2>
+                <h2>Iniciar Sesión</h2>
 
-                    <input id="loginUser" placeholder="Usuario">
+                <label for="loginUser">Correo electrónico o usuario</label>
+                <input
+                    id="loginUser"
+                    type="text"
+                    placeholder="Correo electrónico o usuario"
+                    autocomplete="username"
+                >
 
-                    <input id="loginPass" type="password" placeholder="Contraseña">
+                <div class="password-container">
+                    <input
+                        id="loginPass"
+                        type="password"
+                        placeholder="Contraseña"
+                        autocomplete="current-password"
+                    >
 
-                    <button class="btn-gold" onclick="login()">
-                        Ingresar
+                    <button
+                        type="button"
+                        class="btn-dark"
+                        onclick="mostrarPassword('loginPass', this)">
+                        Mostrar
                     </button>
                 </div>
 
-                <div>
-                    <h2>Crear Cuenta</h2>
+                <button class="btn-gold" onclick="login()">
+                    Ingresar
+                </button>
 
-                    <button onclick="verUsuarios()">Ver Usuarios</button>
+                <p>¿Todavía no tenés una cuenta?</p>
 
-                    <input id="regNombre" placeholder="Nombre completo">
+                <button onclick="window.location.href='registro.html'">
+                    Crear Cuenta
+                </button>
 
-                    <input id="regUsuario" placeholder="Usuario">
+                <p>¿Olvidaste tu contraseña?</p>
 
-                    <input id="regCorreo" placeholder="Correo">
+                <button onclick="window.location.href='recuperar.html'">
+                    Recuperar contraseña
+                </button>
 
-                    <input id="regPass" type="password" placeholder="Contraseña">
-
-                    <button class="btn-gold" onclick="registrar()">
-                        Crear Cuenta
-                    </button>
-                </div>
+                <p id="msg"></p>
 
             </div>
-
-            <p id="msg"></p>
-
         </div>
+
+        <!-- PANEL PRINCIPAL -->
 
         <div id="panel" class="card hidden">
 
             <h1 id="saludo"></h1>
 
+            <!-- RESUMEN -->
+
             <div class="dashboard">
 
                 <div class="box">
-                    <h3>Total Gastado</h3>
-                    <h2>$ <span id="total">0</span></h2>
+                    <h3>Total de ingresos</h3>
+                    <h2>$ <span id="totalIngresos">0.00</span></h2>
                 </div>
 
                 <div class="box">
-                    <h3>Cantidad Gastos</h3>
+                    <h3>Total de egresos</h3>
+                    <h2>$ <span id="totalEgresos">0.00</span></h2>
+                </div>
+
+                <div class="box">
+                    <h3>Balance</h3>
+                    <h2>$ <span id="balance">0.00</span></h2>
+                </div>
+
+                <div class="box">
+                    <h3>Movimientos</h3>
                     <h2 id="cantidad">0</h2>
                 </div>
 
-                <div class="box">
-                    <h3>Estado</h3>
-                    <h2>Activo</h2>
-                </div>
-
             </div>
 
-            <div style="margin-top:25px;">
+            <!-- REGISTRAR MOVIMIENTO -->
 
-                <h2>➕ Registrar Gasto</h2>
+            <section class="seccion">
 
-                <input id="concepto" placeholder="Concepto del gasto">
+                <h2>Registrar movimiento</h2>
 
-                <input id="monto" type="number" placeholder="Monto">
-
-                <select id="categoria">
-                    <option>Comida</option>
-                    <option>Transporte</option>
-                    <option>Hogar</option>
-                    <option>Educación</option>
-                    <option>Ocio</option>
-                    <option>Otros</option>
+                <label for="tipo">Tipo de movimiento</label>
+                <select id="tipo">
+                    <option value="egreso">Egreso</option>
+                    <option value="ingreso">Ingreso</option>
                 </select>
 
+                <label for="concepto">Concepto</label>
+                <input id="concepto" type="text" placeholder="Ejemplo: Compra de alimentos">
+
+                <label for="monto">Monto</label>
+                <input id="monto" type="number" min="0.01" step="0.01" placeholder="Ingresá el monto">
+
+                <label for="categoria">Categoría</label>
+                <select id="categoria">
+                    <option value="Comida">Comida</option>
+                    <option value="Transporte">Transporte</option>
+                    <option value="Hogar">Hogar</option>
+                    <option value="Educación">Educación</option>
+                    <option value="Ocio">Ocio</option>
+                    <option value="Salario">Salario</option>
+                    <option value="Otros">Otros</option>
+                </select>
+
+                <label for="fecha">Fecha del movimiento</label>
+                <input id="fecha" type="date">
+
+                <label for="comprobante">Comprobante (opcional)</label>
+                <input id="comprobante" type="file" accept="image/png,image/jpeg,image/webp">
+
+                <p class="ayuda">
+                    Podés adjuntar una imagen como comprobante del movimiento.
+                </p>
+
                 <button class="btn-gold" onclick="agregarGasto()">
-                    Guardar Gasto
+                    Guardar movimiento
                 </button>
 
-            </div>
+                <p id="mensajeMovimiento"></p>
 
-            <table>
+            </section>
 
-                <thead>
-                    <tr>
-                        <th>Concepto</th>
-                        <th>Monto</th>
-                        <th>Categoría</th>
-                        <th>Eliminar</th>
-                    </tr>
-                </thead>
+            <!-- GRÁFICOS -->
 
-                <tbody id="tablaGastos"></tbody>
+            <section class="seccion">
 
-            </table>
+                <h2>Estadísticas</h2>
 
-            <button class="btn-dark" onclick="cerrarSesion()" style="margin-top:20px;">
-                🚪 Cerrar Sesión
+                <div class="graficos">
+
+                    <div class="grafico-box">
+                        <h3>Egresos por categoría</h3>
+                        <canvas id="graficoCategorias"></canvas>
+                    </div>
+
+                    <div class="grafico-box">
+                        <h3>Ingresos y egresos</h3>
+                        <canvas id="graficoComparacion"></canvas>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- LISTADO DE MOVIMIENTOS -->
+
+            <section class="seccion">
+
+                <h2>Historial de movimientos</h2>
+
+                <div class="filtros">
+                    <select id="filtroTipo" onchange="cargarGastos()">
+                        <option value="todos">Todos los movimientos</option>
+                        <option value="ingreso">Ingresos</option>
+                        <option value="egreso">Egresos</option>
+                    </select>
+                </div>
+
+                <div class="tabla-contenedor">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Tipo</th>
+                                <th>Concepto</th>
+                                <th>Monto</th>
+                                <th>Categoría</th>
+                                <th>Fecha</th>
+                                <th>Comprobante</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="tablaGastos"></tbody>
+                    </table>
+
+                </div>
+
+            </section>
+
+            <!-- PAPELERA -->
+
+            <section class="seccion">
+
+                <h2>Movimientos eliminados</h2>
+
+                <p class="ayuda">
+                    Los movimientos eliminados se conservan mediante el borrado lógico.
+                </p>
+
+                <div class="tabla-contenedor">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Concepto</th>
+                                <th>Monto</th>
+                                <th>Fecha</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="tablaEliminados"></tbody>
+                    </table>
+
+                </div>
+
+            </section>
+
+            <button class="btn-dark" onclick="cerrarSesion()">
+                Cerrar sesión
             </button>
 
         </div>
 
     </div>
 
-    <script src="script.js"></script>
+    <script>
+        function mostrarPassword(id, boton) {
+            const campo = document.getElementById(id);
+
+            if (campo.type === "password") {
+                campo.type = "text";
+                boton.textContent = "Ocultar";
+            } else {
+                campo.type = "password";
+                boton.textContent = "Mostrar";
+            }
+        }
+    </script>
+
+    <script type="module" src="js/script.js"></script>
 
 </body>
 </html>
